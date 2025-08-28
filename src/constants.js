@@ -1,0 +1,7 @@
+const MAP_WIDTH = 127;
+const TILE_SIZE = 5;
+
+const MAZE_OFFSET_X = 0;
+const MAZE_OFFSET_Y = 0;
+
+export { MAP_WIDTH, TILE_SIZE, MAZE_OFFSET_X, MAZE_OFFSET_Y };
