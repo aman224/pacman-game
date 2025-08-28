@@ -1,10 +1,26 @@
-import { TILE_SIZE } from "../constants.js";
-import { rectangularCollisionDetection } from "../utils/collisionUtils.js";
+import { TILE_SIZE } from "../constants";
+import type { Coordinates } from "../types";
+import { rectangularCollisionDetection } from "../utils/collisionUtils";
+import type Boundary from "./Boundary";
 
-import Sprite from "./Sprite.js";
+import Sprite, { type SpriteConstructor } from "./Sprite";
+
+interface PlayerConstructor extends SpriteConstructor {
+  boundaries?: Boundary[];
+  velocity: Coordinates;
+}
 
 export default class Player extends Sprite {
-  constructor({ boundaries = [], velocity = { x: 0, y: 0 }, ...options }) {
+  private velocity: Coordinates;
+  private direction: string | null;
+  private boundaries: Boundary[];
+  private nextDirection: string | null;
+
+  constructor({
+    boundaries = [],
+    velocity = { x: 0, y: 0 },
+    ...options
+  }: PlayerConstructor) {
     super(options);
 
     this.velocity = velocity;
@@ -85,7 +101,7 @@ export default class Player extends Sprite {
     );
   }
 
-  setNextDirection(direction) {
+  setNextDirection(direction: string | null) {
     this.nextDirection = direction;
   }
 }
