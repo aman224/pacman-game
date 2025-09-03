@@ -18,10 +18,8 @@ export default class Sprite {
     this.position = position;
     this.frames = frames;
 
-    image.onload = () => {
-      this.width = this.image.width / this.frames;
-      this.height = this.image.height;
-    };
+    this.width = this.image.width / this.frames;
+    this.height = this.image.height;
   }
 
   render(ctx: CanvasRenderingContext2D) {

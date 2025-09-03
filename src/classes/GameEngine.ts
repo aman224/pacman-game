@@ -19,14 +19,14 @@ export default class GameEngine {
   }
 
   async start() {
-    const mazeImage = await this.loadImage("../assets/Maze.png");
+    const mazeImage = await this.loadImage("/Maze.png");
     this.configCanvas(mazeImage.width, mazeImage.height);
     this.background = new Sprite({
       image: mazeImage,
       position: { x: MAZE_OFFSET_X, y: MAZE_OFFSET_Y },
     });
 
-    const playerImage = await this.loadImage("../assets/PacmanRight.png");
+    const playerImage = await this.loadImage("/PacmanRight.png");
     this.player = new Player({
       image: playerImage,
       position: { x: 10 + MAZE_OFFSET_X, y: TILE_SIZE + MAZE_OFFSET_Y },
